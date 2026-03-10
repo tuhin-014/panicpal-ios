@@ -100,7 +100,7 @@ enum CompanionMessages {
                 "Rough day? I'm right here.",
                 "Remember: you've survived 100% of your worst days.",
                 "Just checking in. How are you today?",
-                "Fun fact: slow exhales activate your vagus nerve. Science is cool.",
+                "Fun fact: research suggests slow exhales may help activate your vagus nerve. Science is cool.",
                 "You're doing great. One breath at a time."
             ]
             if let days = daysSinceLastAttack, days > 0 {

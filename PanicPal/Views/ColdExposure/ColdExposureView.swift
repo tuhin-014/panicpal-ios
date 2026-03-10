@@ -55,16 +55,21 @@ struct ColdExposureView: View {
                 .font(.title.weight(.semibold))
                 .foregroundStyle(AppColors.deepTeal)
             
-            Text("Hold ice, cold water, or splash cold water on your face. This triggers your dive reflex and physically slows your heart rate.")
+            Text("Hold ice, cold water, or splash cold water on your face. This may trigger your dive reflex and may help slow your heart rate.")
                 .font(.body)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 30)
             
-            Text("Mammalian dive reflex — vagal nerve activation\n(Porges, 2011; Kox et al., 2014)")
-                .font(.caption)
-                .foregroundStyle(.tertiary)
-                .multilineTextAlignment(.center)
+            Link(destination: URL(string: "https://pubmed.ncbi.nlm.nih.gov/24799686/")!) {
+                HStack(spacing: 4) {
+                    Image(systemName: "book.closed.fill")
+                        .font(.caption2)
+                    Text("Based on research (Kox et al., 2014; Shevchuk, 2008)")
+                        .font(.caption)
+                }
+                .foregroundStyle(AppColors.deepTeal)
+            }
             
             Spacer()
             
@@ -152,11 +157,11 @@ struct ColdExposureView: View {
                 .font(.system(size: 60))
                 .foregroundStyle(AppColors.deepTeal)
             
-            Text("Your body is calming down.")
+            Text("Your body may be calming down.")
                 .font(.title2.weight(.medium))
                 .foregroundStyle(AppColors.deepTeal)
             
-            Text("The dive reflex is working.")
+            Text("The dive reflex may be helping.")
                 .font(.body)
                 .foregroundStyle(.secondary)
             

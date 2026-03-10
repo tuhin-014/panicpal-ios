@@ -23,9 +23,9 @@ let educationLessons: [EducationLesson] = [
     EducationLesson(id: 6, title: "Why avoidance makes it worse",
         body: "When you avoid a situation because you had a panic attack there, your brain learns: 'That place was dangerous — good thing we escaped.'\n\nBut it wasn't dangerous. By avoiding it, you've confirmed a false belief.\n\nEach avoidance makes the fear stronger. Each time you face the situation and survive (which you will), your brain learns it's safe.\n\nThis is the core principle of exposure therapy. Not jumping in the deep end — but gradually showing your brain the truth."),
     EducationLesson(id: 7, title: "The role of breathing",
-        body: "During panic, you often hyperventilate — breathing too fast and too shallow. This actually causes many panic symptoms:\n\n• Dizziness (too much oxygen, not enough CO2)\n• Tingling in hands and feet\n• Feeling lightheaded or faint\n• Chest tightness\n\nSlow, controlled breathing reverses all of these. It's not just relaxation — it's directly fixing the chemical imbalance caused by hyperventilation.\n\nThat's why breathing exercises work so well during panic."),
+        body: "During panic, you often hyperventilate — breathing too fast and too shallow. This may cause many panic symptoms:\n\n• Dizziness (too much oxygen, not enough CO2)\n• Tingling in hands and feet\n• Feeling lightheaded or faint\n• Chest tightness\n\nSlow, controlled breathing may help reverse these effects. Research suggests it's not just relaxation — it may help correct the chemical imbalance caused by hyperventilation (Ma et al., 2017; Zaccaro et al., 2018).\n\nThat's why breathing exercises may help during panic."),
     EducationLesson(id: 8, title: "Your nervous system explained",
-        body: "You have two systems:\n\n🚗 Sympathetic (gas pedal): Fight or flight. Speeds everything up. Heart races, muscles tense, pupils dilate.\n\n🛑 Parasympathetic (brake pedal): Rest and digest. Slows everything down. Heart calms, muscles relax, you feel safe.\n\nDuring panic, your gas pedal is floored. But here's the trick: slow exhaling directly activates the brake pedal through the vagus nerve.\n\nEvery slow breath is literally pressing the brake. Your body will respond."),
+        body: "You have two systems:\n\n🚗 Sympathetic (gas pedal): Fight or flight. Speeds everything up. Heart races, muscles tense, pupils dilate.\n\n🛑 Parasympathetic (brake pedal): Rest and digest. Slows everything down. Heart calms, muscles relax, you feel safe.\n\nDuring panic, your gas pedal is floored. But here's the trick: research suggests slow exhaling may help activate the brake pedal through the vagus nerve (Mather & Thayer, 2018; Balban et al., 2023).\n\nEvery slow breath may help press the brake. Your body is designed to respond."),
     EducationLesson(id: 9, title: "You're not going crazy",
         body: "During panic, you might experience:\n\n🌀 Depersonalization — feeling detached from yourself\n🌀 Derealization — the world looks unreal or dreamlike\n💭 Intrusive thoughts — scary 'what if' thoughts\n🫠 Feeling like you're 'losing it'\n\nAll of these are completely normal panic symptoms. They are caused by adrenaline and hyperventilation, not by mental illness.\n\nThey pass when the panic passes. Every single time.\n\nYou are not going crazy. You are having a well-understood, temporary biological response.")
 ]
@@ -64,6 +64,20 @@ struct EducationView: View {
                             Text(lesson.body)
                                 .font(.body)
                                 .lineSpacing(6)
+                            
+                            // Citation link for relevant lessons
+                            if [7, 8].contains(lesson.id) {
+                                Link(destination: URL(string: "https://pubmed.ncbi.nlm.nih.gov/28626434/")!) {
+                                    HStack(spacing: 4) {
+                                        Image(systemName: "book.closed.fill")
+                                            .font(.caption2)
+                                        Text("Based on published research · View sources")
+                                            .font(.caption)
+                                    }
+                                    .foregroundStyle(AppColors.deepTeal)
+                                }
+                                .padding(.top, 4)
+                            }
                             
                             Button {
                                 toggleRead(lesson.id)

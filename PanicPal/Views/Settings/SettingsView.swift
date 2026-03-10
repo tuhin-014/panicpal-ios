@@ -222,6 +222,11 @@ struct SettingsView: View {
                 Spacer()
                 Text("1.0.0").foregroundStyle(.secondary)
             }
+            NavigationLink {
+                MedicalSourcesView()
+            } label: {
+                Label("Medical Sources & References", systemImage: "book.closed.fill")
+            }
             Link("Privacy Policy", destination: URL(string: "https://tuhin-014.github.io/app-policies/panicpal/privacy-policy.html")!)
             HStack {
                 Text("Contact")

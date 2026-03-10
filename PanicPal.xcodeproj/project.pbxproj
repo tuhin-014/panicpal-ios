@@ -17,6 +17,7 @@
 		539D196D81AC477E94E60958 /* BodyScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A9C315C37EC4D8DB09D45F0 /* BodyScanView.swift */; };
 		5CB74F7E5B734E3EBDEF205B /* ReassuranceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F88DC0944DBA4C83BCB8E4B0 /* ReassuranceView.swift */; };
 		61E2661A6FF04BC6AE382608 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71D1C8C5D4B04AD69F7E0F97 /* SettingsView.swift */; };
+		A1B2C3D4E5F647A8B9C0D1E2 /* MedicalSourcesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1E2D3C4B5A647F8E9D0C1B2 /* MedicalSourcesView.swift */; };
 		643D6F3212FA423398B5DA80 /* ColdExposureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9BFBDB57EBC4190A4CC14DE /* ColdExposureView.swift */; };
 		6A7704B4E7ED45659625C7B1 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45D8EA65C792470290A176D3 /* OnboardingView.swift */; };
 		7537C3CC40874D20A8EDE53D /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91650072FE634DC18ECC25F7 /* HomeView.swift */; };
@@ -48,6 +49,7 @@
 		6F4F2B4F14384A4381171C1A /* BreathingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathingViewModel.swift; sourceTree = "<group>"; };
 		7152AE015AF342FA88697539 /* DailyCheckInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCheckInView.swift; sourceTree = "<group>"; };
 		71D1C8C5D4B04AD69F7E0F97 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F1E2D3C4B5A647F8E9D0C1B2 /* MedicalSourcesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicalSourcesView.swift; sourceTree = "<group>"; };
 		747BD6930BCE49DC8233A12B /* JournalListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalListView.swift; sourceTree = "<group>"; };
 		8A0539B16D2B49E39A5F884D /* BreathingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathingView.swift; sourceTree = "<group>"; };
 		8A9C315C37EC4D8DB09D45F0 /* BodyScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BodyScanView.swift; sourceTree = "<group>"; };
@@ -172,6 +174,7 @@
 			isa = PBXGroup;
 			children = (
 				71D1C8C5D4B04AD69F7E0F97 /* SettingsView.swift */,
+				F1E2D3C4B5A647F8E9D0C1B2 /* MedicalSourcesView.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -367,6 +370,7 @@
 				6A7704B4E7ED45659625C7B1 /* OnboardingView.swift in Sources */,
 				5CB74F7E5B734E3EBDEF205B /* ReassuranceView.swift in Sources */,
 				61E2661A6FF04BC6AE382608 /* SettingsView.swift in Sources */,
+				A1B2C3D4E5F647A8B9C0D1E2 /* MedicalSourcesView.swift in Sources */,
 				8807DD0D99E0485BBC19031F /* SituationGuidesView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

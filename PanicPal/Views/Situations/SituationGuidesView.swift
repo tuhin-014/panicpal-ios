@@ -33,7 +33,7 @@ let situationGuides: [SituationGuide] = [
     
     SituationGuide(id: 3, title: "Panic at night in bed", icon: "moon.fill", steps: [
         "Get out of bed. Sit in a chair. Change the environment.",
-        "Cold water on face (triggers dive reflex)",
+        "Cold water on face (may help trigger dive reflex)",
         "Try a body scan lying down",
         "Turn on a dim light — darkness can amplify fear"
     ], encouragement: "Nighttime panic is scary but harmless. Your body is safe.", relatedTools: ["Cold Exposure", "Body Scan"]),

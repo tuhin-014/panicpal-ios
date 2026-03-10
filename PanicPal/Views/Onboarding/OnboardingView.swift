@@ -69,7 +69,7 @@ struct OnboardingView: View {
                 .font(.title.weight(.semibold))
                 .foregroundStyle(AppColors.deepTeal)
             
-            Text("CalmNow provides breathing exercises, grounding techniques, and educational content for general wellness. It is not a medical device and does not diagnose, treat, or cure any condition. If you are experiencing a medical emergency, call 911. Always consult a healthcare professional for mental health concerns.")
+            Text("CalmNow provides breathing exercises, grounding techniques, and educational content for general wellness, informed by published peer-reviewed research. It is not a medical device and does not diagnose, treat, or cure any condition. Techniques may help with relaxation but results vary. If you are experiencing a medical emergency, call 911. Always consult a healthcare professional for mental health concerns.")
                 .font(.body)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)
