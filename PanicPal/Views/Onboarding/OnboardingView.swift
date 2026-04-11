@@ -75,7 +75,7 @@ struct OnboardingView: View {
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 30)
             
-            Link(destination: URL(string: "https://tuhin-014.github.io/app-policies/panicpal/privacy-policy.html")!) {
+            Link(destination: URL(string: "https://vertexlabsolutions.com/privacy")!) {
                 HStack {
                     Image(systemName: "hand.raised.fill")
                         .font(.subheadline)

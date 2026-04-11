@@ -227,11 +227,12 @@ struct SettingsView: View {
             } label: {
                 Label("Medical Sources & References", systemImage: "book.closed.fill")
             }
-            Link("Privacy Policy", destination: URL(string: "https://tuhin-014.github.io/app-policies/panicpal/privacy-policy.html")!)
+            Link("Privacy Policy", destination: URL(string: "https://vertexlabsolutions.com/privacy")!)
+            Link("Terms of Use", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
             HStack {
                 Text("Contact")
                 Spacer()
-                Text("tuhin014@gmail.com").foregroundStyle(.secondary)
+                Text("support@vertexlabsolutions.com").foregroundStyle(.secondary)
             }
         }
     }

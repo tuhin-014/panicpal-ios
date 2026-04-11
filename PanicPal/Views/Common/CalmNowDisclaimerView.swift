@@ -109,7 +109,8 @@ struct CalmNowDisclaimerView: View {
                 
                 // Links
                 VStack(spacing: 8) {
-                    Link("View Privacy Policy", destination: URL(string: "https://tuhin-014.github.io/app-policies/panicpal/privacy-policy.html")!)
+                    Link("View Privacy Policy", destination: URL(string: "https://vertexlabsolutions.com/privacy")!)
+                    Link("Terms of Use", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
                 }
                 .font(.caption)
                 .foregroundColor(.blue)
