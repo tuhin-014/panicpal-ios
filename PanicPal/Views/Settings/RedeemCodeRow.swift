@@ -2,8 +2,9 @@ import SwiftUI
 import StoreKit
 
 /// Settings/Paywall row that opens Apple's Offer Code redemption sheet.
-/// Works for App Store Connect promo codes AND for RevenueCat offer codes
-/// (RevenueCat hands the redemption off to Apple's sheet, then resolves the entitlement).
+/// Works for App Store Connect promo codes and subscription offer codes —
+/// after redemption, the StoreKit transaction listener picks up the new
+/// entitlement automatically.
 struct RedeemCodeRow: View {
     @State private var showSheet: Bool = false
     var compact: Bool = false
@@ -31,9 +32,9 @@ struct RedeemCodeRow: View {
             }
         }
         .offerCodeRedemption(isPresented: $showSheet) { result in
-            // Apple/RevenueCat updates the entitlement automatically — no work needed here.
-            // Refresh just in case.
-            Task { await EntitlementService.shared.refreshCustomerInfo() }
+            // The StoreKit Transaction.updates listener in EntitlementService
+            // picks up the new entitlement automatically. Belt-and-suspenders refresh:
+            Task { await EntitlementService.shared.refreshEntitlement() }
         }
     }
 }

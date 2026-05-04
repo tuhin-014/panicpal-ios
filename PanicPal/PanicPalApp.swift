@@ -4,7 +4,7 @@ import SwiftData
 @main
 struct PanicPalApp: App {
     init() {
-        EntitlementService.shared.configure(apiKey: AppSecrets.revenueCatAPIKey)
+        EntitlementService.shared.configure()
     }
 
     var body: some Scene {
@@ -25,12 +25,6 @@ struct PanicPalApp: App {
             WorryEntry.self
         ])
     }
-}
-
-enum AppSecrets {
-    /// RevenueCat public iOS API key. Replace before shipping.
-    /// Found at https://app.revenuecat.com → Project Settings → API Keys → Public app-specific iOS key.
-    static let revenueCatAPIKey = "appl_REPLACE_WITH_REAL_KEY"
 }
 
 struct RootView: View {
