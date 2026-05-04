@@ -957,13 +957,23 @@ private struct CompletionStep: View {
                 .buttonStyle(CalmPressStyle())
                 .padding(.horizontal, 30)
 
-                Link(destination: URL(string: "https://tuhin-014.github.io/app-policies/panicpal/privacy-policy.html")!) {
-                    Text("By continuing you agree to our Privacy Policy. Not medical advice — call 911 in an emergency.")
+                VStack(spacing: 6) {
+                    Text("By continuing you agree to our")
                         .font(.caption2)
                         .foregroundStyle(.white.opacity(0.85))
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, 30)
+                    HStack(spacing: 6) {
+                        Link("Privacy Policy", destination: URL(string: "https://vertexlabsolutions.com/privacy")!)
+                        Text("and").foregroundStyle(.white.opacity(0.85))
+                        Link("Terms of Use", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
+                    }
+                    .font(.caption2.bold())
+                    .foregroundStyle(.white)
+                    Text("Not medical advice — call 911 in an emergency.")
+                        .font(.caption2)
+                        .foregroundStyle(.white.opacity(0.85))
                 }
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 30)
                 .padding(.bottom, 24)
             }
         }

@@ -144,7 +144,9 @@ struct RootView: View {
                 .padding(.horizontal)
                 .padding(.top, 10)
                 
-                Link("View Privacy Policy", destination: URL(string: "https://tuhin-014.github.io/app-policies/panicpal/privacy-policy.html")!)
+                Link("View Privacy Policy", destination: URL(string: "https://vertexlabsolutions.com/privacy")!)
+                    .padding(.bottom, 4)
+                Link("Terms of Use (EULA)", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
                     .font(.caption)
                     .foregroundColor(.blue)
                     .padding(.bottom, 30)

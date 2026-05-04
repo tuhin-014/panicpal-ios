@@ -147,9 +147,49 @@ struct PaywallView: View {
             if let monthly { productCard(monthly, badge: nil, subtitle: "7-day free trial") }
             if let lifetime { productCard(lifetime, badge: "PAY ONCE", subtitle: "Forever access · Family Sharing for 5") }
             if entitlement.products.isEmpty {
-                ProgressView().tint(.white).padding()
+                if entitlement.isLoadingProducts {
+                    ProgressView().tint(.white).padding()
+                } else {
+                    productsUnavailableView
+                }
             }
         }
+        // Always retry on appear so a cold paywall doesn't show stale empty state
+        .task { await entitlement.loadProducts() }
+    }
+
+    /// Shown when StoreKit returns no products — usually caused by the Paid Apps
+    /// Agreement not being accepted, the device not signed into a sandbox account,
+    /// or the IAPs not yet propagated. Replaces the infinite spinner Apple flagged.
+    private var productsUnavailableView: some View {
+        VStack(spacing: CalmSpace.sm) {
+            Text("Plans temporarily unavailable")
+                .font(CalmType.headline)
+                .foregroundStyle(.white)
+            Text("This usually clears in a moment. Tap retry, or check your internet connection.")
+                .font(.caption)
+                .foregroundStyle(.white.opacity(0.85))
+                .multilineTextAlignment(.center)
+            Button {
+                Task { await entitlement.loadProducts() }
+            } label: {
+                Text("Retry")
+                    .font(CalmType.headline)
+                    .foregroundStyle(AppColors.deepTeal)
+                    .padding(.horizontal, CalmSpace.xl)
+                    .padding(.vertical, CalmSpace.md)
+                    .background(.white)
+                    .clipShape(Capsule())
+            }
+            if let err = entitlement.lastError {
+                Text(err)
+                    .font(.caption2)
+                    .foregroundStyle(.white.opacity(0.6))
+                    .multilineTextAlignment(.center)
+                    .padding(.top, 4)
+            }
+        }
+        .padding()
     }
 
     /// Computes "SAVE NN%" based on actual annual vs monthly × 12 prices.
@@ -262,8 +302,8 @@ struct PaywallView: View {
                         showRestoreAlert = true
                     }
                 }
-                Link("Privacy", destination: URL(string: "https://tuhin-014.github.io/app-policies/panicpal/privacy-policy.html")!)
-                Link("Terms", destination: URL(string: "https://tuhin-014.github.io/app-policies/panicpal/terms.html")!)
+                Link("Privacy Policy", destination: URL(string: "https://vertexlabsolutions.com/privacy")!)
+                Link("Terms of Use (EULA)", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
             }
             .font(.caption)
             .foregroundStyle(.white.opacity(0.85))
@@ -284,10 +324,11 @@ struct PaywallView: View {
 
     private var disclaimer: String {
         guard let p = selectedProduct else { return "Cancel anytime in Settings." }
+        let renewalDisclosure = "Payment is charged to your Apple ID at confirmation of purchase. Subscription auto-renews unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in iOS Settings → Apple ID → Subscriptions."
         switch p.period {
-        case .monthly: return "After 7-day trial, \(p.displayPrice)/month. Cancel anytime in Settings."
-        case .annual: return "After 7-day trial, \(p.displayPrice)/year. Cancel anytime in Settings."
-        case .lifetime: return "One-time purchase. No recurring charges."
+        case .monthly: return "7-day free trial, then \(p.displayPrice)/month. \(renewalDisclosure)"
+        case .annual: return "7-day free trial, then \(p.displayPrice)/year. \(renewalDisclosure)"
+        case .lifetime: return "One-time purchase of \(p.displayPrice). No recurring charges. Family Sharing for up to 5 family members."
         case .unknown: return ""
         }
     }
