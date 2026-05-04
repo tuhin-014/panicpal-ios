@@ -32,11 +32,16 @@ class BreathingViewModel {
         hapticIntensity = intensity
         isActive = true
         showCompletion = false
-        
+
         if hapticEnabled {
             HapticService.shared.prepareEngine()
         }
-        
+
+        LiveActivityService.shared.start(
+            patternName: pattern.displayName,
+            totalSeconds: Int(duration)
+        )
+
         startPhase(index: 0)
         startSessionTimer()
     }
@@ -49,11 +54,14 @@ class BreathingViewModel {
         phaseTimer = nil
         HapticService.shared.stopCurrentHaptic()
         HapticService.shared.stopEngine()
+        LiveActivityService.shared.end()
     }
     
     func complete() {
+        let elapsed = max(0, Int(sessionDuration - totalTimeRemaining))
         stop()
         showCompletion = true
+        HealthKitService.shared.logMindfulMinutes(seconds: elapsed, source: "Breathing")
     }
     
     func switchPattern(direction: Int) {
@@ -84,12 +92,20 @@ class BreathingViewModel {
         let phase = phases[phaseIdx]
         phaseName = phase.name
         phaseTimeRemaining = phase.duration
-        
+
         // Animate circle
         let targetScale: CGFloat = phase.isInhale ? 1.0 : (phase.isHold ? circleScale : 0.5)
         withAnimation(.easeInOut(duration: phase.duration)) {
             circleScale = targetScale
         }
+
+        LiveActivityService.shared.update(
+            phaseLabel: phase.name,
+            phaseSecondsRemaining: Int(phase.duration),
+            totalSecondsRemaining: Int(totalTimeRemaining),
+            totalSeconds: Int(sessionDuration),
+            scale: Double(targetScale)
+        )
         
         // Haptics
         if hapticEnabled {

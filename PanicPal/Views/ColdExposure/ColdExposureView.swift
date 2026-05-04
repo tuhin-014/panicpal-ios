@@ -13,13 +13,8 @@ struct ColdExposureView: View {
     
     var body: some View {
         ZStack {
-            LinearGradient(
-                colors: [Color.blue.opacity(0.15), AppColors.softLavender.opacity(0.2)],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            .ignoresSafeArea()
-            
+            SessionBackground(theme: .slate).ignoresSafeArea()
+
             if showInfo {
                 infoCard
             } else if showCompletion {
@@ -28,6 +23,7 @@ struct ColdExposureView: View {
                 timerView
             }
         }
+        .preferredColorScheme(.dark)
         .onDisappear {
             timer?.invalidate()
         }
@@ -49,11 +45,11 @@ struct ColdExposureView: View {
             
             Image(systemName: "snowflake")
                 .font(.system(size: 60))
-                .foregroundStyle(AppColors.deepTeal)
+                .foregroundStyle(.white)
             
             Text("Cold Exposure")
                 .font(.title.weight(.semibold))
-                .foregroundStyle(AppColors.deepTeal)
+                .foregroundStyle(.white)
             
             Text("Hold ice, cold water, or splash cold water on your face. This may trigger your dive reflex and may help slow your heart rate.")
                 .font(.body)
@@ -68,7 +64,7 @@ struct ColdExposureView: View {
                     Text("Based on research (Kox et al., 2014; Shevchuk, 2008)")
                         .font(.caption)
                 }
-                .foregroundStyle(AppColors.deepTeal)
+                .foregroundStyle(.white)
             }
             
             Spacer()
@@ -126,10 +122,10 @@ struct ColdExposureView: View {
                 VStack {
                     Image(systemName: "snowflake")
                         .font(.title)
-                        .foregroundStyle(AppColors.deepTeal)
+                        .foregroundStyle(.white)
                     Text("\(Int(ceil(timeRemaining)))s")
                         .font(.system(size: 48, weight: .light, design: .rounded))
-                        .foregroundStyle(AppColors.deepTeal)
+                        .foregroundStyle(.white)
                 }
             }
             
@@ -155,11 +151,11 @@ struct ColdExposureView: View {
             
             Image(systemName: "checkmark.circle.fill")
                 .font(.system(size: 60))
-                .foregroundStyle(AppColors.deepTeal)
+                .foregroundStyle(.white)
             
             Text("Your body may be calming down.")
                 .font(.title2.weight(.medium))
-                .foregroundStyle(AppColors.deepTeal)
+                .foregroundStyle(.white)
             
             Text("The dive reflex may be helping.")
                 .font(.body)

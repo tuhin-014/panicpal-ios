@@ -6,18 +6,213 @@ enum AppColors {
     static let safetyWhite = Color(hex: "FAFAFA")
     static let warmCoral = Color(hex: "FF6B6B")
     static let calmNavy = Color(hex: "1A1A2E")
-    
+
+    // Semantic surfaces
+    static let surface = Color(.systemBackground)
+    static let surfaceElevated = Color(.secondarySystemBackground)
+    static let textSecondary = Color.secondary
+    static let divider = Color.gray.opacity(0.15)
+
     static let tealGradient = LinearGradient(
         colors: [deepTeal, deepTeal.opacity(0.7)],
         startPoint: .topLeading,
         endPoint: .bottomTrailing
     )
-    
+
     static let lavenderGradient = LinearGradient(
         colors: [softLavender, softLavender.opacity(0.7)],
         startPoint: .topLeading,
         endPoint: .bottomTrailing
     )
+}
+
+// MARK: - Design System
+
+enum CalmType {
+    static let largeTitle = Font.system(.largeTitle, design: .rounded, weight: .bold)
+    static let title = Font.system(.title2, design: .rounded, weight: .bold)
+    static let titleSmall = Font.system(.title3, design: .rounded, weight: .semibold)
+    static let headline = Font.system(.headline, design: .rounded, weight: .semibold)
+    static let bodyMedium = Font.system(.body, design: .rounded, weight: .medium)
+    static let body = Font.system(.body, design: .rounded, weight: .regular)
+    static let subheadline = Font.system(.subheadline, design: .rounded, weight: .regular)
+    static let caption = Font.system(.caption, design: .rounded, weight: .regular)
+    static let captionBold = Font.system(.caption, design: .rounded, weight: .semibold)
+    /// Tracked uppercase used for section eyebrows: "DAY STREAK", "NIGHT MODE", etc.
+    static let label = Font.system(.caption2, design: .rounded, weight: .semibold)
+    static let monoTimer = Font.system(.title2, design: .rounded, weight: .light).monospacedDigit()
+}
+
+enum CalmSpace {
+    static let xs: CGFloat = 4
+    static let sm: CGFloat = 8
+    static let md: CGFloat = 12
+    static let lg: CGFloat = 16
+    static let xl: CGFloat = 20
+    static let xxl: CGFloat = 24
+    static let xxxl: CGFloat = 32
+    static let huge: CGFloat = 40
+}
+
+enum CalmRadius {
+    static let sm: CGFloat = 8
+    static let md: CGFloat = 12
+    static let lg: CGFloat = 14
+    static let xl: CGFloat = 16
+    static let xxl: CGFloat = 20
+}
+
+enum CalmAnim {
+    static let quick: Animation = .easeOut(duration: 0.18)
+    static let standard: Animation = .easeInOut(duration: 0.28)
+    static let gentle: Animation = .easeInOut(duration: 0.4)
+    static let spring: Animation = .spring(response: 0.45, dampingFraction: 0.78)
+    static let pop: Animation = .spring(response: 0.35, dampingFraction: 0.65)
+}
+
+// MARK: - Reusable components
+
+/// Tap-press scale + haptic. Use on every interactive element for kinetic feel.
+struct CalmPressStyle: ButtonStyle {
+    var scale: CGFloat = 0.96
+    var hapticIntensity: Float? = 0.4
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? scale : 1.0)
+            .opacity(configuration.isPressed ? 0.92 : 1.0)
+            .animation(CalmAnim.quick, value: configuration.isPressed)
+            .onChange(of: configuration.isPressed) { _, newValue in
+                if newValue, let i = hapticIntensity {
+                    HapticService.shared.playTap(intensity: i)
+                }
+            }
+    }
+}
+
+/// Primary CTA: filled teal pill, white label.
+struct CalmPrimaryButton: View {
+    let title: String
+    var icon: String? = nil
+    var enabled: Bool = true
+    var loading: Bool = false
+    var fullWidth: Bool = true
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: CalmSpace.sm) {
+                if loading {
+                    ProgressView().tint(.white)
+                } else if let icon {
+                    Image(systemName: icon).font(.subheadline.weight(.semibold))
+                }
+                Text(title).font(CalmType.headline)
+            }
+            .foregroundStyle(.white)
+            .frame(maxWidth: fullWidth ? .infinity : nil)
+            .padding(.horizontal, CalmSpace.xxl)
+            .padding(.vertical, CalmSpace.lg)
+            .background(enabled ? AppColors.deepTeal : AppColors.deepTeal.opacity(0.4))
+            .clipShape(RoundedRectangle(cornerRadius: CalmRadius.lg))
+        }
+        .disabled(!enabled || loading)
+        .buttonStyle(CalmPressStyle())
+    }
+}
+
+/// Secondary CTA: ghost / tinted background.
+struct CalmSecondaryButton: View {
+    let title: String
+    var icon: String? = nil
+    var fullWidth: Bool = true
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: CalmSpace.sm) {
+                if let icon {
+                    Image(systemName: icon).font(.subheadline.weight(.semibold))
+                }
+                Text(title).font(CalmType.headline)
+            }
+            .foregroundStyle(AppColors.deepTeal)
+            .frame(maxWidth: fullWidth ? .infinity : nil)
+            .padding(.horizontal, CalmSpace.xxl)
+            .padding(.vertical, CalmSpace.lg)
+            .background(AppColors.deepTeal.opacity(0.10))
+            .clipShape(RoundedRectangle(cornerRadius: CalmRadius.lg))
+        }
+        .buttonStyle(CalmPressStyle())
+    }
+}
+
+/// Plain text button.
+struct CalmTextButton: View {
+    let title: String
+    var color: Color = AppColors.deepTeal
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .font(CalmType.subheadline)
+                .foregroundStyle(color)
+        }
+        .buttonStyle(CalmPressStyle(scale: 0.97, hapticIntensity: nil))
+    }
+}
+
+/// Card surface with consistent radius / shadow / padding.
+struct CalmCard<Content: View>: View {
+    var padding: CGFloat = CalmSpace.lg
+    var background: Color = AppColors.surfaceElevated
+    @ViewBuilder var content: () -> Content
+
+    var body: some View {
+        content()
+            .padding(padding)
+            .background(background)
+            .clipShape(RoundedRectangle(cornerRadius: CalmRadius.lg))
+    }
+}
+
+/// Title + subtitle pattern used across screens.
+struct CalmSectionHeader: View {
+    let title: String
+    var subtitle: String? = nil
+    var alignment: HorizontalAlignment = .leading
+
+    var body: some View {
+        VStack(alignment: alignment, spacing: CalmSpace.xs) {
+            Text(title)
+                .font(CalmType.title)
+                .foregroundStyle(AppColors.deepTeal)
+            if let subtitle {
+                Text(subtitle)
+                    .font(CalmType.subheadline)
+                    .foregroundStyle(AppColors.textSecondary)
+                    .frame(maxWidth: .infinity, alignment: alignment == .center ? .center : .leading)
+            }
+        }
+    }
+}
+
+/// Pill-shaped capsule for badges / tags.
+struct CalmPill: View {
+    let text: String
+    var color: Color = AppColors.deepTeal
+    var background: Color? = nil
+
+    var body: some View {
+        Text(text)
+            .font(CalmType.captionBold)
+            .foregroundStyle(.white)
+            .padding(.horizontal, CalmSpace.md)
+            .padding(.vertical, CalmSpace.xs)
+            .background(background ?? color)
+            .clipShape(Capsule())
+    }
 }
 
 extension Color {

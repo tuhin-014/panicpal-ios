@@ -1,5 +1,8 @@
 import SwiftUI
 import SwiftData
+#if canImport(WidgetKit)
+import WidgetKit
+#endif
 
 struct DailyCheckInView: View {
     @Environment(\.modelContext) private var modelContext
@@ -78,5 +81,13 @@ struct DailyCheckInView: View {
         let checkIn = DailyCheckIn(anxietyLevel: anxietyLevel, note: note.isEmpty ? nil : note)
         modelContext.insert(checkIn)
         try? modelContext.save()
+
+        // Mark "checked in today" for the widget.
+        if let defaults = UserDefaults(suiteName: EntitlementService.appGroupID) {
+            defaults.set(Date().timeIntervalSince1970, forKey: "calmnow.lastCheckInDay")
+        }
+        #if canImport(WidgetKit)
+        WidgetCenter.shared.reloadTimelines(ofKind: "DailyCheckInWidget")
+        #endif
     }
 }

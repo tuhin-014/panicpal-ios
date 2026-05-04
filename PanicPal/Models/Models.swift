@@ -261,11 +261,95 @@ final class LessonProgress {
     var lessonIndex: Int
     var read: Bool
     var readAt: Date?
-    
+
     init(lessonIndex: Int, read: Bool = false) {
         self.id = UUID()
         self.lessonIndex = lessonIndex
         self.read = read
         self.readAt = nil
+    }
+}
+
+// MARK: - CBT
+
+@Model
+final class ThoughtRecord {
+    var id: UUID
+    var createdAt: Date
+    var situation: String
+    var anxiousThought: String
+    var emotion: String
+    var emotionIntensityBefore: Int
+    var distortionsRaw: String // comma-separated
+    var evidenceFor: String
+    var evidenceAgainst: String
+    var balancedThought: String
+    var emotionIntensityAfter: Int
+
+    var distortions: [String] {
+        get { distortionsRaw.isEmpty ? [] : distortionsRaw.components(separatedBy: ",") }
+        set { distortionsRaw = newValue.joined(separator: ",") }
+    }
+
+    init(
+        situation: String = "",
+        anxiousThought: String = "",
+        emotion: String = "Anxious",
+        emotionIntensityBefore: Int = 7,
+        distortions: [String] = [],
+        evidenceFor: String = "",
+        evidenceAgainst: String = "",
+        balancedThought: String = "",
+        emotionIntensityAfter: Int = 7
+    ) {
+        self.id = UUID()
+        self.createdAt = Date()
+        self.situation = situation
+        self.anxiousThought = anxiousThought
+        self.emotion = emotion
+        self.emotionIntensityBefore = emotionIntensityBefore
+        self.distortionsRaw = distortions.joined(separator: ",")
+        self.evidenceFor = evidenceFor
+        self.evidenceAgainst = evidenceAgainst
+        self.balancedThought = balancedThought
+        self.emotionIntensityAfter = emotionIntensityAfter
+    }
+}
+
+@Model
+final class FearLadderItem {
+    var id: UUID
+    var title: String
+    var detail: String
+    var fearLevel: Int          // 0...10
+    var sortOrder: Int
+    var attemptsCount: Int
+    var lastAttemptAt: Date?
+    var completed: Bool
+    var createdAt: Date
+
+    init(title: String = "", detail: String = "", fearLevel: Int = 5, sortOrder: Int = 0) {
+        self.id = UUID()
+        self.title = title
+        self.detail = detail
+        self.fearLevel = fearLevel
+        self.sortOrder = sortOrder
+        self.attemptsCount = 0
+        self.lastAttemptAt = nil
+        self.completed = false
+        self.createdAt = Date()
+    }
+}
+
+@Model
+final class FavoriteAmbientSound {
+    var id: UUID
+    var soundID: String
+    var favoritedAt: Date
+
+    init(soundID: String) {
+        self.id = UUID()
+        self.soundID = soundID
+        self.favoritedAt = Date()
     }
 }

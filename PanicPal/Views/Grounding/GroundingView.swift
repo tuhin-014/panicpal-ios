@@ -16,15 +16,16 @@ struct GroundingView: View {
     
     var body: some View {
         ZStack {
-            AppColors.softLavender.opacity(0.3)
+            SessionBackground(theme: .teal)
                 .ignoresSafeArea()
-            
+
             if showCompletion {
                 completionView
             } else {
                 stepView
             }
         }
+        .preferredColorScheme(.dark)
         .sheet(isPresented: $showJournalPrompt) {
             JournalEntryView(technique: "Grounding")
         }
@@ -54,7 +55,7 @@ struct GroundingView: View {
             Text("Name \(steps[currentStep].count) thing\(steps[currentStep].count == 1 ? "" : "s") you can \(steps[currentStep].sense)")
                 .font(.system(size: 32, weight: .medium))
                 .multilineTextAlignment(.center)
-                .foregroundStyle(AppColors.deepTeal)
+                .foregroundStyle(.white)
                 .padding(.horizontal, 30)
             
             Spacer()
@@ -85,7 +86,7 @@ struct GroundingView: View {
             
             Image(systemName: "leaf.fill")
                 .font(.system(size: 60))
-                .foregroundStyle(AppColors.deepTeal)
+                .foregroundStyle(.white)
             
             VStack(spacing: 12) {
                 Text("You're grounded.")
@@ -95,7 +96,7 @@ struct GroundingView: View {
                 Text("You're safe.")
                     .font(.title2)
             }
-            .foregroundStyle(AppColors.deepTeal)
+            .foregroundStyle(.white)
             
             Spacer()
             
@@ -104,10 +105,10 @@ struct GroundingView: View {
             } label: {
                 Text("Log in Journal")
                     .font(.headline)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color(red: 0.04, green: 0.25, blue: 0.30))
                     .frame(maxWidth: .infinity)
                     .padding()
-                    .background(AppColors.deepTeal)
+                    .background(.white)
                     .clipShape(RoundedRectangle(cornerRadius: 16))
             }
             .padding(.horizontal, 40)

@@ -3,6 +3,10 @@ import SwiftData
 
 @main
 struct PanicPalApp: App {
+    init() {
+        EntitlementService.shared.configure(apiKey: AppSecrets.revenueCatAPIKey)
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -14,9 +18,19 @@ struct PanicPalApp: App {
             BreathingSession.self,
             DailyCheckIn.self,
             UserSettings.self,
-            LessonProgress.self
+            LessonProgress.self,
+            ThoughtRecord.self,
+            FearLadderItem.self,
+            FavoriteAmbientSound.self,
+            WorryEntry.self
         ])
     }
+}
+
+enum AppSecrets {
+    /// RevenueCat public iOS API key. Replace before shipping.
+    /// Found at https://app.revenuecat.com → Project Settings → API Keys → Public app-specific iOS key.
+    static let revenueCatAPIKey = "appl_REPLACE_WITH_REAL_KEY"
 }
 
 struct RootView: View {

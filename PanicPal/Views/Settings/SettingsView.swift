@@ -14,11 +14,17 @@ struct SettingsView: View {
     @State private var newContactPhone = ""
     @State private var csvExport = ""
     @State private var showExport = false
+    @State private var entitlement = EntitlementService.shared
+    @State private var showPaywall = false
+    @State private var restoreAlertMessage: String?
+    @State private var healthEnabled: Bool = false
     
     var body: some View {
         NavigationStack {
             Form {
                 if let s = settings {
+                    premiumSection
+                    healthSection
                     breathingSection(s)
                     hapticSection(s)
                     shakeSection(s)
@@ -28,7 +34,17 @@ struct SettingsView: View {
                     contactsSection
                     dataSection
                     aboutSection
+                    #if DEBUG
+                    debugSection
+                    #endif
                 }
+            }
+            .sheet(isPresented: $showPaywall) { PaywallView() }
+            .alert(restoreAlertMessage ?? "", isPresented: Binding(
+                get: { restoreAlertMessage != nil },
+                set: { if !$0 { restoreAlertMessage = nil } }
+            )) {
+                Button("OK") { restoreAlertMessage = nil }
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
@@ -39,7 +55,10 @@ struct SettingsView: View {
                     }
                 }
             }
-            .onAppear { loadSettings() }
+            .onAppear {
+                loadSettings()
+                healthEnabled = HealthKitService.shared.isAuthorized()
+            }
             .sheet(isPresented: $showAddContact) { addContactSheet }
             .alert("Delete All Data", isPresented: $showDeleteConfirm) {
                 TextField("Type DELETE to confirm", text: $deleteText)
@@ -54,6 +73,84 @@ struct SettingsView: View {
         }
     }
     
+    private var premiumSection: some View {
+        Section {
+            if entitlement.isPremium {
+                HStack {
+                    Image(systemName: "checkmark.seal.fill")
+                        .foregroundStyle(AppColors.deepTeal)
+                    Text("Premium Active")
+                        .font(.headline)
+                    Spacer()
+                }
+                Button {
+                    entitlement.openManageSubscriptions()
+                } label: {
+                    Label("Manage Subscription", systemImage: "creditcard")
+                }
+                Button {
+                    Task {
+                        let ok = await entitlement.restore()
+                        restoreAlertMessage = ok ? "Purchases restored." : "Nothing to restore."
+                    }
+                } label: {
+                    Label("Restore Purchases", systemImage: "arrow.clockwise")
+                }
+            } else {
+                Button {
+                    showPaywall = true
+                } label: {
+                    HStack {
+                        Image(systemName: "sparkles")
+                            .foregroundStyle(AppColors.warmCoral)
+                        VStack(alignment: .leading) {
+                            Text("Unlock CalmNow Premium").font(.headline)
+                            Text("7-day free trial").font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                Button {
+                    Task {
+                        let ok = await entitlement.restore()
+                        restoreAlertMessage = ok ? "Purchases restored." : "Nothing to restore."
+                    }
+                } label: {
+                    Label("Restore Purchases", systemImage: "arrow.clockwise")
+                }
+                RedeemCodeRow()
+            }
+        } header: {
+            Text("Premium")
+        } footer: {
+            Text("Lifetime purchase includes Family Sharing — share with up to 5 family members at no extra cost.")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private var healthSection: some View {
+        Section {
+            Toggle("Save to Apple Health", isOn: Binding(
+                get: { healthEnabled },
+                set: { newVal in
+                    if newVal {
+                        Task {
+                            let granted = await HealthKitService.shared.requestAuthorization()
+                            healthEnabled = granted
+                        }
+                    } else {
+                        healthEnabled = false
+                    }
+                }
+            ))
+            Text("Logs breathing, body scan, and grounding sessions as Mindful Minutes in Apple Health.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        } header: {
+            Text("Apple Health")
+        }
+    }
+
     private func breathingSection(_ s: UserSettings) -> some View {
         Section("Breathing") {
             Picker("Default Pattern", selection: Binding(
@@ -237,6 +334,18 @@ struct SettingsView: View {
         }
     }
     
+    #if DEBUG
+    private var debugSection: some View {
+        Section("Developer") {
+            NavigationLink {
+                AppStoreScreenshotsView()
+            } label: {
+                Label("App Store Screenshots", systemImage: "camera.viewfinder")
+            }
+        }
+    }
+    #endif
+
     private var addContactSheet: some View {
         NavigationStack {
             Form {

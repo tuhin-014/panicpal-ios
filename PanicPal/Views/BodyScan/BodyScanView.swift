@@ -41,8 +41,8 @@ struct BodyScanView: View {
     
     var body: some View {
         ZStack {
-            AppColors.softLavender.opacity(0.2).ignoresSafeArea()
-            
+            SessionBackground(theme: .lavender).ignoresSafeArea()
+
             if !started {
                 selectionView
             } else if showCompletion {
@@ -51,6 +51,7 @@ struct BodyScanView: View {
                 scanView
             }
         }
+        .preferredColorScheme(.dark)
         .onDisappear { timer?.invalidate() }
         .sheet(isPresented: $showJournalPrompt) {
             JournalEntryView(technique: "Body scan")
@@ -70,11 +71,11 @@ struct BodyScanView: View {
             
             Image(systemName: "figure.mind.and.body")
                 .font(.system(size: 60))
-                .foregroundStyle(AppColors.deepTeal)
+                .foregroundStyle(.white)
             
             Text("Body Scan")
                 .font(.title.weight(.semibold))
-                .foregroundStyle(AppColors.deepTeal)
+                .foregroundStyle(.white)
             
             Text("Progressive muscle relaxation with haptic guidance")
                 .font(.subheadline)
@@ -104,7 +105,7 @@ struct BodyScanView: View {
                 } label: {
                     Text("Full (7 min) — 8 groups")
                         .font(.headline)
-                        .foregroundStyle(AppColors.deepTeal)
+                        .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
                         .padding()
                         .background(AppColors.deepTeal.opacity(0.1))
@@ -132,12 +133,12 @@ struct BodyScanView: View {
             // Body outline indicator
             Image(systemName: groups[currentGroupIndex].icon)
                 .font(.system(size: 60))
-                .foregroundStyle(AppColors.deepTeal)
+                .foregroundStyle(.white)
                 .shadow(color: AppColors.deepTeal.opacity(0.5), radius: 20)
             
             Text(groups[currentGroupIndex].name.uppercased())
                 .font(.title.weight(.bold))
-                .foregroundStyle(AppColors.deepTeal)
+                .foregroundStyle(.white)
             
             Text(phaseInstruction)
                 .font(.title3)
@@ -147,7 +148,7 @@ struct BodyScanView: View {
             
             Text("\(countdown)")
                 .font(.system(size: 64, weight: .light, design: .rounded))
-                .foregroundStyle(AppColors.deepTeal)
+                .foregroundStyle(.white)
             
             Spacer()
         }
@@ -158,10 +159,10 @@ struct BodyScanView: View {
             Spacer()
             Image(systemName: "sparkles")
                 .font(.system(size: 60))
-                .foregroundStyle(AppColors.deepTeal)
+                .foregroundStyle(.white)
             Text("Your body is relaxed.")
                 .font(.title2.weight(.medium))
-                .foregroundStyle(AppColors.deepTeal)
+                .foregroundStyle(.white)
             Text("Carry this feeling with you.")
                 .font(.body).foregroundStyle(.secondary)
             Spacer()
@@ -233,6 +234,8 @@ struct BodyScanView: View {
                 startPhase(.tense)
             } else {
                 showCompletion = true
+                let approxSeconds = groups.count * 13
+                HealthKitService.shared.logMindfulMinutes(seconds: approxSeconds, source: "Body Scan")
             }
         }
     }

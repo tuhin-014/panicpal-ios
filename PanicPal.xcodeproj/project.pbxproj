@@ -7,6 +7,38 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B5B5B5B5B5B5B5B5B5B50001 /* EntitlementService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50001 /* EntitlementService.swift */; };
+		B5B5B5B5B5B5B5B5B5B50002 /* HealthKitService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50002 /* HealthKitService.swift */; };
+		B5B5B5B5B5B5B5B5B5B50003 /* AudioPlayerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50003 /* AudioPlayerService.swift */; };
+		B5B5B5B5B5B5B5B5B5B50004 /* CBTContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50004 /* CBTContent.swift */; };
+		B5B5B5B5B5B5B5B5B5B50005 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50005 /* PaywallView.swift */; };
+		B5B5B5B5B5B5B5B5B5B50006 /* PremiumGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50006 /* PremiumGate.swift */; };
+		B5B5B5B5B5B5B5B5B5B50007 /* ThoughtRecordsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50007 /* ThoughtRecordsListView.swift */; };
+		B5B5B5B5B5B5B5B5B5B50008 /* ThoughtRecordEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50008 /* ThoughtRecordEditorView.swift */; };
+		B5B5B5B5B5B5B5B5B5B50009 /* FearLadderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50009 /* FearLadderView.swift */; };
+		B5B5B5B5B5B5B5B5B5B50010 /* AmbientSoundsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50010 /* AmbientSoundsView.swift */; };
+		B5B5B5B5B5B5B5B5B5B50012 /* BreathingActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50012 /* BreathingActivityAttributes.swift */; };
+		B5B5B5B5B5B5B5B5B5B50013 /* LiveActivityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50013 /* LiveActivityService.swift */; };
+		B5B5B5B5B5B5B5B5B5B50014 /* InsightsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50014 /* InsightsService.swift */; };
+		B5B5B5B5B5B5B5B5B5B50015 /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50015 /* InsightsView.swift */; };
+		B5B5B5B5B5B5B5B5B5B50016 /* SessionBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50016 /* SessionBackground.swift */; };
+		B5B5B5B5B5B5B5B5B5B50017 /* NervousSystemResetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50017 /* NervousSystemResetView.swift */; };
+		B5B5B5B5B5B5B5B5B5B50018 /* SomaticExercisesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50018 /* SomaticExercisesView.swift */; };
+		B5B5B5B5B5B5B5B5B5B50019 /* NocturnalPanicView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50019 /* NocturnalPanicView.swift */; };
+		B5B5B5B5B5B5B5B5B5B50020 /* HeartCheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50020 /* HeartCheckView.swift */; };
+		B5B5B5B5B5B5B5B5B5B50021 /* WorryEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50021 /* WorryEntry.swift */; };
+		B5B5B5B5B5B5B5B5B5B50022 /* WorryListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50022 /* WorryListView.swift */; };
+		B5B5B5B5B5B5B5B5B5B50023 /* PostAttackRecoveryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50023 /* PostAttackRecoveryView.swift */; };
+		B5B5B5B5B5B5B5B5B5B50024 /* EmergencyNumbers.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50024 /* EmergencyNumbers.swift */; };
+		B5B5B5B5B5B5B5B5B5B50025 /* SOSCallButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50025 /* SOSCallButton.swift */; };
+		B5B5B5B5B5B5B5B5B5B50026 /* RedeemCodeRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50026 /* RedeemCodeRow.swift */; };
+		B5B5B5B5B5B5B5B5B5B50027 /* PalMascot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50027 /* PalMascot.swift */; };
+		B5B5B5B5B5B5B5B5B5B50028 /* CalmNowAppIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50028 /* CalmNowAppIntents.swift */; };
+		B5B5B5B5B5B5B5B5B5B50029 /* AppScreenFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A50029 /* AppScreenFrame.swift */; };
+		B5B5B5B5B5B5B5B5B5B5002A /* MarketingHero.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A5002A /* MarketingHero.swift */; };
+		B5B5B5B5B5B5B5B5B5B5002B /* MarketingScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A5002B /* MarketingScreens.swift */; };
+		B5B5B5B5B5B5B5B5B5B5002C /* AppStoreScreenshotsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A5A5A5A5A5A5A5A5A5002C /* AppStoreScreenshotsView.swift */; };
+		D5D5D5D5D5D5D5D5D5D50003 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = D5D5D5D5D5D5D5D5D5D50002 /* RevenueCat */; };
 		1B3AC4ED47F940AF9E2E9E72 /* JournalEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFB6D7DDE8346BF93CBDD24 /* JournalEntryView.swift */; };
 		2F9C1DE92C28435DA2EA982F /* BreathingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F4F2B4F14384A4381171C1A /* BreathingViewModel.swift */; };
 		2FAB296AC8194715B5C7D135 /* GroundingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DD32A971C0041B8AFF01A9B /* GroundingView.swift */; };
@@ -35,6 +67,38 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A5A5A5A5A5A5A5A5A5A50001 /* EntitlementService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntitlementService.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50002 /* HealthKitService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitService.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50003 /* AudioPlayerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayerService.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50004 /* CBTContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CBTContent.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50005 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50006 /* PremiumGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremiumGate.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50007 /* ThoughtRecordsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThoughtRecordsListView.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50008 /* ThoughtRecordEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThoughtRecordEditorView.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50009 /* FearLadderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FearLadderView.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50010 /* AmbientSoundsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmbientSoundsView.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50011 /* CalmNow.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CalmNow.entitlements; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50012 /* BreathingActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathingActivityAttributes.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50013 /* LiveActivityService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityService.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50014 /* InsightsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsService.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50015 /* InsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsView.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50016 /* SessionBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionBackground.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50017 /* NervousSystemResetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NervousSystemResetView.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50018 /* SomaticExercisesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SomaticExercisesView.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50019 /* NocturnalPanicView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NocturnalPanicView.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50020 /* HeartCheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartCheckView.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50021 /* WorryEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorryEntry.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50022 /* WorryListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorryListView.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50023 /* PostAttackRecoveryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostAttackRecoveryView.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50024 /* EmergencyNumbers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmergencyNumbers.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50025 /* SOSCallButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SOSCallButton.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50026 /* RedeemCodeRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RedeemCodeRow.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50027 /* PalMascot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PalMascot.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50028 /* CalmNowAppIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalmNowAppIntents.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A50029 /* AppScreenFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppScreenFrame.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A5002A /* MarketingHero.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketingHero.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A5002B /* MarketingScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketingScreens.swift; sourceTree = "<group>"; };
+		A5A5A5A5A5A5A5A5A5A5002C /* AppStoreScreenshotsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStoreScreenshotsView.swift; sourceTree = "<group>"; };
 		01DE03F9832B49D6A14C0F76 /* SituationGuidesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SituationGuidesView.swift; sourceTree = "<group>"; };
 		17380E26F9014C6BA0DD0A89 /* EmergencyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmergencyView.swift; sourceTree = "<group>"; };
 		1C0DA0DF6FCE4F81885CBB88 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
@@ -69,6 +133,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D5D5D5D5D5D5D5D5D5D50003 /* RevenueCat in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -86,8 +151,10 @@
 		0AD2476B9E51456FBEFF25E9 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				C5C5C5C5C5C5C5C5C5C50003 /* Ambient */,
 				0F980282B3244AC7B3DE857F /* BodyScan */,
 				402B41505FB540418B26072C /* Breathing */,
+				C5C5C5C5C5C5C5C5C5C50002 /* CBT */,
 				BFA0F919FA044399B7B4E66C /* ColdExposure */,
 				0A79EAB2CA0C4270AB906BCE /* Companion */,
 				B99BE3C3511F4B1FA1BC592C /* DailyCheckIn */,
@@ -96,8 +163,17 @@
 				494D80979C2C48FEA5381013 /* Grounding */,
 				1A57C20460064691BD34A4FE /* History */,
 				C26D301CD89947F884789A24 /* Home */,
+				C5C5C5C5C5C5C5C5C5C50004 /* Insights */,
+				C5C5C5C5C5C5C5C5C5C50005 /* NervousSystem */,
+				C5C5C5C5C5C5C5C5C5C50006 /* Somatic */,
+				C5C5C5C5C5C5C5C5C5C50007 /* Nocturnal */,
+				C5C5C5C5C5C5C5C5C5C50008 /* HeartCheck */,
+				C5C5C5C5C5C5C5C5C5C50009 /* Worry */,
+				C5C5C5C5C5C5C5C5C5C5000A /* Recovery */,
+				C5C5C5C5C5C5C5C5C5C5000B /* Common */,
 				FBE1413CEA7C41CDBBA81317 /* Journal */,
 				B08D15DE5DC0430A9107D37F /* Onboarding */,
+				C5C5C5C5C5C5C5C5C5C50001 /* Paywall */,
 				EECC48842A294DD397B6CE80 /* Reassurance */,
 				69FFFA91B0EC4380869B0211 /* Settings */,
 				48798E8D670F4F53AB2A9B2A /* Situations */,
@@ -126,16 +202,121 @@
 			children = (
 				6CBC23530CA84CBF8CEB22D4 /* HapticService.swift */,
 				1C0DA0DF6FCE4F81885CBB88 /* NotificationService.swift */,
+				A5A5A5A5A5A5A5A5A5A50001 /* EntitlementService.swift */,
+				A5A5A5A5A5A5A5A5A5A50002 /* HealthKitService.swift */,
+				A5A5A5A5A5A5A5A5A5A50003 /* AudioPlayerService.swift */,
+				A5A5A5A5A5A5A5A5A5A50012 /* BreathingActivityAttributes.swift */,
+				A5A5A5A5A5A5A5A5A5A50013 /* LiveActivityService.swift */,
+				A5A5A5A5A5A5A5A5A5A50014 /* InsightsService.swift */,
+				A5A5A5A5A5A5A5A5A5A50028 /* CalmNowAppIntents.swift */,
 			);
 			path = Services;
+			sourceTree = "<group>";
+		};
+		C5C5C5C5C5C5C5C5C5C5000B /* Common */ = {
+			isa = PBXGroup;
+			children = (
+				A5A5A5A5A5A5A5A5A5A50027 /* PalMascot.swift */,
+				A5A5A5A5A5A5A5A5A5A50029 /* AppScreenFrame.swift */,
+				A5A5A5A5A5A5A5A5A5A5002A /* MarketingHero.swift */,
+				A5A5A5A5A5A5A5A5A5A5002B /* MarketingScreens.swift */,
+				A5A5A5A5A5A5A5A5A5A5002C /* AppStoreScreenshotsView.swift */,
+			);
+			path = Common;
 			sourceTree = "<group>";
 		};
 		37E720F281E042B29DBE6A76 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
 				AA40359C8EEB4AA2AE8240FA /* Constants.swift */,
+				A5A5A5A5A5A5A5A5A5A50004 /* CBTContent.swift */,
+				A5A5A5A5A5A5A5A5A5A50016 /* SessionBackground.swift */,
+				A5A5A5A5A5A5A5A5A5A50024 /* EmergencyNumbers.swift */,
 			);
 			path = Utilities;
+			sourceTree = "<group>";
+		};
+		C5C5C5C5C5C5C5C5C5C50001 /* Paywall */ = {
+			isa = PBXGroup;
+			children = (
+				A5A5A5A5A5A5A5A5A5A50005 /* PaywallView.swift */,
+				A5A5A5A5A5A5A5A5A5A50006 /* PremiumGate.swift */,
+			);
+			path = Paywall;
+			sourceTree = "<group>";
+		};
+		C5C5C5C5C5C5C5C5C5C50002 /* CBT */ = {
+			isa = PBXGroup;
+			children = (
+				A5A5A5A5A5A5A5A5A5A50007 /* ThoughtRecordsListView.swift */,
+				A5A5A5A5A5A5A5A5A5A50008 /* ThoughtRecordEditorView.swift */,
+				A5A5A5A5A5A5A5A5A5A50009 /* FearLadderView.swift */,
+			);
+			path = CBT;
+			sourceTree = "<group>";
+		};
+		C5C5C5C5C5C5C5C5C5C50003 /* Ambient */ = {
+			isa = PBXGroup;
+			children = (
+				A5A5A5A5A5A5A5A5A5A50010 /* AmbientSoundsView.swift */,
+			);
+			path = Ambient;
+			sourceTree = "<group>";
+		};
+		C5C5C5C5C5C5C5C5C5C50004 /* Insights */ = {
+			isa = PBXGroup;
+			children = (
+				A5A5A5A5A5A5A5A5A5A50015 /* InsightsView.swift */,
+			);
+			path = Insights;
+			sourceTree = "<group>";
+		};
+		C5C5C5C5C5C5C5C5C5C50005 /* NervousSystem */ = {
+			isa = PBXGroup;
+			children = (
+				A5A5A5A5A5A5A5A5A5A50017 /* NervousSystemResetView.swift */,
+			);
+			path = NervousSystem;
+			sourceTree = "<group>";
+		};
+		C5C5C5C5C5C5C5C5C5C50006 /* Somatic */ = {
+			isa = PBXGroup;
+			children = (
+				A5A5A5A5A5A5A5A5A5A50018 /* SomaticExercisesView.swift */,
+			);
+			path = Somatic;
+			sourceTree = "<group>";
+		};
+		C5C5C5C5C5C5C5C5C5C50007 /* Nocturnal */ = {
+			isa = PBXGroup;
+			children = (
+				A5A5A5A5A5A5A5A5A5A50019 /* NocturnalPanicView.swift */,
+			);
+			path = Nocturnal;
+			sourceTree = "<group>";
+		};
+		C5C5C5C5C5C5C5C5C5C50008 /* HeartCheck */ = {
+			isa = PBXGroup;
+			children = (
+				A5A5A5A5A5A5A5A5A5A50020 /* HeartCheckView.swift */,
+			);
+			path = HeartCheck;
+			sourceTree = "<group>";
+		};
+		C5C5C5C5C5C5C5C5C5C50009 /* Worry */ = {
+			isa = PBXGroup;
+			children = (
+				A5A5A5A5A5A5A5A5A5A50022 /* WorryListView.swift */,
+			);
+			path = Worry;
+			sourceTree = "<group>";
+		};
+		C5C5C5C5C5C5C5C5C5C5000A /* Recovery */ = {
+			isa = PBXGroup;
+			children = (
+				A5A5A5A5A5A5A5A5A5A50023 /* PostAttackRecoveryView.swift */,
+			);
+			path = Recovery;
 			sourceTree = "<group>";
 		};
 		402B41505FB540418B26072C /* Breathing */ = {
@@ -166,6 +347,7 @@
 			isa = PBXGroup;
 			children = (
 				17380E26F9014C6BA0DD0A89 /* EmergencyView.swift */,
+				A5A5A5A5A5A5A5A5A5A50025 /* SOSCallButton.swift */,
 			);
 			path = Emergency;
 			sourceTree = "<group>";
@@ -175,6 +357,7 @@
 			children = (
 				71D1C8C5D4B04AD69F7E0F97 /* SettingsView.swift */,
 				F1E2D3C4B5A647F8E9D0C1B2 /* MedicalSourcesView.swift */,
+				A5A5A5A5A5A5A5A5A5A50026 /* RedeemCodeRow.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -198,6 +381,7 @@
 				0AD2476B9E51456FBEFF25E9 /* Views */,
 				274E67A133F943E98FAF5EA7 /* Assets.xcassets */,
 				D050E8A1374447A4B16A4763 /* Info.plist */,
+				A5A5A5A5A5A5A5A5A5A50011 /* CalmNow.entitlements */,
 			);
 			path = PanicPal;
 			sourceTree = "<group>";
@@ -255,6 +439,7 @@
 			isa = PBXGroup;
 			children = (
 				61F9EB29C45441EB93EECB6B /* Models.swift */,
+				A5A5A5A5A5A5A5A5A5A50021 /* WorryEntry.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -300,6 +485,9 @@
 			dependencies = (
 			);
 			name = PanicPal;
+			packageProductDependencies = (
+				D5D5D5D5D5D5D5D5D5D50002 /* RevenueCat */,
+			);
 			productName = PanicPal;
 			productReference = 20BA318CAA724898BB8D1F24 /* PanicPal.app */;
 			productType = "com.apple.product-type.application";
@@ -323,6 +511,9 @@
 				Base,
 			);
 			mainGroup = A1BABF68514048538782042C;
+			packageReferences = (
+				D5D5D5D5D5D5D5D5D5D50001 /* XCRemoteSwiftPackageReference "purchases-ios" */,
+			);
 			productRefGroup = D82B681E60214A28BE8811D9 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -352,7 +543,32 @@
 				A511DC34BADE4E89B21C725B /* PanicPalApp.swift in Sources */,
 				D3299DF8CD724FEEB6291869 /* HapticService.swift in Sources */,
 				A263D2B7502247C48C5E7E7E /* NotificationService.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50001 /* EntitlementService.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50002 /* HealthKitService.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50003 /* AudioPlayerService.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50012 /* BreathingActivityAttributes.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50013 /* LiveActivityService.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50014 /* InsightsService.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50015 /* InsightsView.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50016 /* SessionBackground.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50017 /* NervousSystemResetView.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50018 /* SomaticExercisesView.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50019 /* NocturnalPanicView.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50020 /* HeartCheckView.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50021 /* WorryEntry.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50022 /* WorryListView.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50023 /* PostAttackRecoveryView.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50024 /* EmergencyNumbers.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50025 /* SOSCallButton.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50026 /* RedeemCodeRow.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50027 /* PalMascot.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50028 /* CalmNowAppIntents.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50029 /* AppScreenFrame.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B5002A /* MarketingHero.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B5002B /* MarketingScreens.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B5002C /* AppStoreScreenshotsView.swift in Sources */,
 				A80A64CD69934323A79DE5AB /* Constants.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50004 /* CBTContent.swift in Sources */,
 				2F9C1DE92C28435DA2EA982F /* BreathingViewModel.swift in Sources */,
 				50CC85D426F94930BA6AA410 /* SettingsViewModel.swift in Sources */,
 				539D196D81AC477E94E60958 /* BodyScanView.swift in Sources */,
@@ -369,6 +585,12 @@
 				D5CE93A650E04EECAA9D83C3 /* JournalListView.swift in Sources */,
 				6A7704B4E7ED45659625C7B1 /* OnboardingView.swift in Sources */,
 				5CB74F7E5B734E3EBDEF205B /* ReassuranceView.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50005 /* PaywallView.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50006 /* PremiumGate.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50007 /* ThoughtRecordsListView.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50008 /* ThoughtRecordEditorView.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50009 /* FearLadderView.swift in Sources */,
+				B5B5B5B5B5B5B5B5B5B50010 /* AmbientSoundsView.swift in Sources */,
 				61E2661A6FF04BC6AE382608 /* SettingsView.swift in Sources */,
 				A1B2C3D4E5F647A8B9C0D1E2 /* MedicalSourcesView.swift in Sources */,
 				8807DD0D99E0485BBC19031F /* SituationGuidesView.swift in Sources */,
@@ -383,9 +605,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = PanicPal/CalmNow.entitlements;
 				CODE_SIGN_IDENTITY = "";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = J58UQ6F38C;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = PanicPal/Info.plist;
@@ -438,9 +661,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = PanicPal/CalmNow.entitlements;
 				CODE_SIGN_IDENTITY = "";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = J58UQ6F38C;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = PanicPal/Info.plist;
@@ -511,6 +735,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D5D5D5D5D5D5D5D5D5D50001 /* XCRemoteSwiftPackageReference "purchases-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RevenueCat/purchases-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D5D5D5D5D5D5D5D5D5D50002 /* RevenueCat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D5D5D5D5D5D5D5D5D5D50001 /* XCRemoteSwiftPackageReference "purchases-ios" */;
+			productName = RevenueCat;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 0044649F119040C9AA9FB2F6 /* Project object */;
 }
