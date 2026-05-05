@@ -117,7 +117,6 @@ struct SettingsView: View {
                 } label: {
                     Label("Restore Purchases", systemImage: "arrow.clockwise")
                 }
-                RedeemCodeRow()
             }
         } header: {
             Text("Premium")

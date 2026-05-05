@@ -307,8 +307,6 @@ struct PaywallView: View {
             }
             .font(.caption)
             .foregroundStyle(.white.opacity(0.85))
-
-            RedeemCodeRow(compact: true)
         }
     }
 
